@@ -11,8 +11,8 @@ import static org.openqa.selenium.support.ui.ExpectedConditions.*;
 
 public class TablePage extends BasePage {
     private final By rows = By.cssSelector("#table2 tbody tr");
-    private final By surnameHeader = By.cssSelector("#table2 thead th:first-child");
-    private final By amountHeader = By.cssSelector("#table2 thead th:nth-child(4)");
+    private final By surnameHeader = By.cssSelector("#table2 thead .last-name");
+    private final By amountHeader = By.cssSelector("#table2 thead .dues");
 
     public TablePage(WebDriver driver) {
         super(driver, "tables");
@@ -20,17 +20,22 @@ public class TablePage extends BasePage {
     }
 
     public void sortBySurname() {
-        sort(surnameHeader, "Asc");
+        sort(surnameHeader);
     }
 
     public void sortByAmount(boolean descending) {
-        sort(amountHeader, "Asc");
-        if (descending) sort(amountHeader, "Desc");
+        sort(amountHeader);
+        if (descending) sort(amountHeader);
     }
 
-    private void sort(By header, String direction) {
+    private void sort(By header) {
+        // The demo starts in neither surname nor amount order.
+        List<String> before = records();
         click(header);
-        wait.until(attributeContains(header, "class", "tablesorter-header" + direction));
+        wait.until(d -> {
+            List<String> after = records();
+            return after.size() == before.size() && !after.equals(before);
+        });
     }
 
     public List<String> surnames() {

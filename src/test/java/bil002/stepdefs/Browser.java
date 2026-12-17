@@ -39,7 +39,7 @@ public class Browser {
                 byte[] png = driver.getScreenshotAs(OutputType.BYTES);
                 scenario.attach(png, "image/png", scenario.getName());
                 Path dir = Files.createDirectories(Path.of("target", "screenshots"));
-                Files.write(dir.resolve(scenario.getUri().getPath().replaceAll(".*/", "")
+                Files.write(dir.resolve(scenario.getUri().getSchemeSpecificPart().replaceAll(".*/", "")
                         + "-" + scenario.getLine() + ".png"), png);
             }
         } catch (IOException | org.openqa.selenium.WebDriverException error) {
