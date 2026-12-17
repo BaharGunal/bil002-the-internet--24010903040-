@@ -1,0 +1,51 @@
+package bil002.stepdefs;
+
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+
+// PicoContainer creates one Browser per scenario, shared only by its steps.
+public class Browser {
+    private ChromeDriver driver;
+
+    @Before
+    public void start() {
+        ChromeOptions options = new ChromeOptions();
+        if (Boolean.parseBoolean(System.getProperty("headless", "true"))) {
+            options.addArguments("--headless");
+        }
+        options.addArguments("--window-size=1440,1000");
+        driver = new ChromeDriver(options);
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(35));
+    }
+
+    public ChromeDriver driver() {
+        return driver;
+    }
+
+    @After
+    public void stop(Scenario scenario) {
+        if (driver == null) return;
+        try {
+            if (scenario.isFailed()) {
+                byte[] png = driver.getScreenshotAs(OutputType.BYTES);
+                scenario.attach(png, "image/png", scenario.getName());
+                Path dir = Files.createDirectories(Path.of("target", "screenshots"));
+                Files.write(dir.resolve(scenario.getUri().getPath().replaceAll(".*/", "")
+                        + "-" + scenario.getLine() + ".png"), png);
+            }
+        } catch (IOException | org.openqa.selenium.WebDriverException error) {
+            scenario.log("Ekran görüntüsü kaydedilemedi. " + error.getMessage());
+        } finally {
+            driver.quit();
+        }
+    }
+}
