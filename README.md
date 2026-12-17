@@ -1,4 +1,4 @@
-# BIL 002 · The Internet ile web arayüzü testleri
+# The Internet web arayüzü testleri — BIL 002 Yazılım Doğrulama ve Sınama Dönem Projesi (Kısım 2)
 
 Kısım 2 için [The Internet](https://the-internet.herokuapp.com/) seçildi. Deneme sayfalarında gerçek hesap açmadan form kuralları, gecikmeli değişiklikler ve kayıt bütünlüğü sınanabiliyor. Senaryolar Chrome'da sırayla çalışır. Normal testlerde her vaka yeni tarayıcı oturumuyla başlar.
 

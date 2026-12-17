@@ -14,7 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 
-// PicoContainer creates one Browser per scenario, shared only by its steps.
+// PicoContainer her senaryo için bir Browser oluşturur; bu nesneyi yalnızca o senaryonun adımları paylaşır.
 public class Browser {
     private static final boolean PRESENTING = Boolean.getBoolean("sunum");
     private ChromeDriver driver;

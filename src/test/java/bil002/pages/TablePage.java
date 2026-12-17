@@ -29,7 +29,7 @@ public class TablePage extends BasePage {
     }
 
     private void sort(By header) {
-        // The demo starts in neither surname nor amount order.
+        // Tablo başlangıçta ne soyada ne de tutara göre sıralıdır, bu yüzden her tıklama sırayı değiştirir.
         List<String> before = records();
         click(header);
         wait.until(d -> {

@@ -1,4 +1,4 @@
-// This panel lives only between completed steps, outside the application's styles.
+// Bu panel yalnızca tamamlanan adımlar arasında görünür ve sitenin stillerinden ayrı tutulur.
 const [scenario, step, number, total, initiallyPaused, done] = arguments;
 const host = document.createElement('div');
 host.id = 'bil002-sunum';

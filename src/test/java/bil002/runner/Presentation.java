@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Objects;
 
-// Only the sequential Maven presentation profile loads this listener.
+// Bu dinleyiciyi yalnızca sıralı çalışan Maven sunum profili yükler.
 public final class Presentation implements ConcurrentEventListener {
     private static ChromeDriver window;
     private static boolean paused;
