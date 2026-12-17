@@ -1,6 +1,6 @@
 # BIL 002 · The Internet ile web arayüzü testleri
 
-Kısım 2 için [The Internet](https://the-internet.herokuapp.com/) seçildi. Deneme sayfalarında gerçek hesap açmadan form kuralları, gecikmeli değişiklikler ve kayıt bütünlüğü sınanabiliyor. Senaryolar Chrome'da sırayla çalışır. Her vaka yeni tarayıcı oturumuyla başlar.
+Kısım 2 için [The Internet](https://the-internet.herokuapp.com/) seçildi. Deneme sayfalarında gerçek hesap açmadan form kuralları, gecikmeli değişiklikler ve kayıt bütünlüğü sınanabiliyor. Senaryolar Chrome'da sırayla çalışır. Normal testlerde her vaka yeni tarayıcı oturumuyla başlar.
 
 ## Çalıştırma
 
@@ -12,13 +12,25 @@ JDK 17, Maven ve Google Chrome kurulu olmalıdır. `java -version` ve `mvn -vers
 mvn test
 ```
 
-Varsayılan ayarda tarayıcı penceresi görünmez. Sunumda tarayıcıyı göstermek veya tek bir senaryo grubunu çalıştırmak için aşağıdaki komutlardan birini kullanın.
+Varsayılan ayarda tarayıcı penceresi görünmez. Her vaka için ayrı bir Chrome penceresi açmak veya etiketle filtrelemek için aşağıdaki komutlardan birini kullanın.
 
 ```shell
 mvn test -Dheadless=false
 mvn test "-Dcucumber.filter.tags=@form"
 mvn test "-Dcucumber.filter.tags=@K03" -Dheadless=false
 ```
+
+## Tek pencerede sunum
+
+Windows'ta [Sunum.cmd](Sunum.cmd) dosyasına çift tıklayın. K03 onay kutusunun kaldırılıp geri getirilmesini, Y02 gecikmeli mesajı gösterir. Aynı kısa sunumu terminalden başlatmak için şu komutu çalıştırın.
+
+```shell
+mvn test -Psunum "-Dcucumber.filter.tags=@K03 or @Y02"
+```
+
+Tüm vakaları sunmak için `mvn test -Psunum` kullanın. Alt panel her başarılı adımı 3,5 saniye gösterir. **Duraklat** otomatik geçişi durdurur. **İlerle** sıradaki adıma geçer. Duraklatılmışken **Otomatik oynat** ile devam edebilirsiniz. Dört dakika işlem yapılmazsa otomatik geçiş yeniden başlar. Son adımın ardından Chrome kapanır.
+
+Sunum profili tek Chrome oturumu kullanır. Her yeni senaryodan önce çerezler ve sitenin yerel ve oturum depoları temizlenir. Panel yalnızca adımlar arasında gösterilir. Sunum sonuçları `target/sunum/` altındadır. Teslim için tam izolasyonla çalışan `mvn test` sonuçlarını kullanın.
 
 ## Test kapsamı
 
