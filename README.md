@@ -51,4 +51,4 @@ Sunum profili tek Chrome oturumu kullanır. Her yeni senaryodan önce çerezler 
 - Her çalıştırmada `target/cucumber.html`, `target/cucumber.json` ve `target/surefire-reports/` yenilenir. Başarısız senaryonun ekran görüntüsü tarayıcı açıksa rapora ve `target/screenshots/` altına kaydedilir.
 - [GitHub Actions](.github/workflows/ui.yml) ana dala gönderimde, çekme isteğinde ve elle başlatıldığında testleri çalıştırır. Çıktıları `the-internet-raporlari` adıyla saklar.
 
-[Kaydedilen Cucumber raporunu](docs/cucumber.html) yerel diskte bir tarayıcıyla açabilirsiniz. [Kısım 2 raporu](docs/Kisim-2.pdf) senaryo tablosunu, bekleme stratejisini ve çalıştırma kanıtını içerir.
+[Kaydedilen Cucumber raporunu](docs/cucumber.html) yerel diskte bir tarayıcıyla açabilirsiniz. Senaryo tablosu, sayfa sınıfları, bekleme stratejisi ve çalıştırma sonucu dönem projesi raporunun [Kısım 2 bölümünde](https://github.com/BaharGunal/bil002-bankaccount--24010903040-/blob/main/docs/RAPOR.md#kisim-2--selenium--cucumber-web-otomasyonu) yer alır.
